@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "182388503928",
+    "project_id": "payment-aa3a8",
+    "storage_bucket": "payment-aa3a8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:182388503928:android:7e47a30d5508000798c48d",
+        "android_client_info": {
+          "package_name": "com.example.flutter_application_1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB5BA8WQihbZAK_kJJhduLpPevwFeq1kE0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
