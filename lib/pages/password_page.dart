@@ -30,7 +30,7 @@ class _PasswordPageState extends State<PasswordPage> {
         'Gagal',
         'Password salah',
         snackPosition: SnackPosition.BOTTOM,
-        backgroundColor: Colors.red.shade400,
+        backgroundColor: Colors.red,
         colorText: Colors.white,
       );
     }
@@ -38,6 +38,13 @@ class _PasswordPageState extends State<PasswordPage> {
 
   @override
   Widget build(BuildContext context) {
+    /// 👇 MEDIA QUERY DI SINI
+    final screenWidth = MediaQuery.of(context).size.width;
+    final bool isWideScreen = screenWidth > 600;
+
+    /// Lebar maksimal form
+    final double formWidth = isWideScreen ? 360 : screenWidth * 0.9;
+
     return Scaffold(
       backgroundColor: Colors.blue.shade50,
       appBar: AppBar(
@@ -51,7 +58,7 @@ class _PasswordPageState extends State<PasswordPage> {
             borderRadius: BorderRadius.circular(16),
           ),
           child: Padding(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(24),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -62,34 +69,39 @@ class _PasswordPageState extends State<PasswordPage> {
                 ),
                 const SizedBox(height: 20),
 
-                TextField(
-                  controller: _passwordController,
-                  obscureText: _obscureText,
-                  decoration: InputDecoration(
-                    labelText: 'Password',
-                    prefixIcon: const Icon(Icons.lock),
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        _obscureText
-                            ? Icons.visibility
-                            : Icons.visibility_off,
+                /// 🔒 TEXTFIELD — RESPONSIVE
+                SizedBox(
+                  width: formWidth,
+                  child: TextField(
+                    controller: _passwordController,
+                    obscureText: _obscureText,
+                    decoration: InputDecoration(
+                      labelText: 'Password',
+                      prefixIcon: const Icon(Icons.lock),
+                      suffixIcon: IconButton(
+                        icon: Icon(
+                          _obscureText
+                              ? Icons.visibility
+                              : Icons.visibility_off,
+                        ),
+                        onPressed: () {
+                          setState(() {
+                            _obscureText = !_obscureText;
+                          });
+                        },
                       ),
-                      onPressed: () {
-                        setState(() {
-                          _obscureText = !_obscureText;
-                        });
-                      },
-                    ),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                     ),
                   ),
                 ),
 
                 const SizedBox(height: 20),
 
+                /// 🔘 BUTTON — RESPONSIVE
                 SizedBox(
-                  width: double.infinity,
+                  width: formWidth,
                   height: 45,
                   child: ElevatedButton(
                     onPressed: _checkPassword,
