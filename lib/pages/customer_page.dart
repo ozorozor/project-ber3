@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/pages/payment-page.dart';
 import 'package:get/get.dart';
 import '../controller/product_controller.dart';
 import '../controller/cashier_controller.dart';
@@ -13,10 +14,7 @@ class CustomerPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.grey.shade100,
-      appBar: AppBar(
-        title: const Text('Customer'),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text('Customer'), centerTitle: true),
 
       /// BODY
       body: Column(
@@ -36,12 +34,10 @@ class CustomerPage extends StatelessWidget {
                       padding: const EdgeInsets.all(16),
                       child: Obx(
                         () => DropdownButtonFormField<Product>(
-                          value:
-                              cashierController.selectedProduct.value,
+                          value: cashierController.selectedProduct.value,
                           decoration: const InputDecoration(
                             labelText: 'Pilih Produk',
-                            prefixIcon:
-                                Icon(Icons.shopping_bag_outlined),
+                            prefixIcon: Icon(Icons.shopping_bag_outlined),
                             border: OutlineInputBorder(),
                           ),
                           items: productController.products
@@ -66,8 +62,7 @@ class CustomerPage extends StatelessWidget {
 
                   /// DETAIL PRODUK
                   Obx(() {
-                    final product =
-                        cashierController.selectedProduct.value;
+                    final product = cashierController.selectedProduct.value;
                     if (product == null) {
                       return const SizedBox();
                     }
@@ -80,8 +75,7 @@ class CustomerPage extends StatelessWidget {
                       child: Padding(
                         padding: const EdgeInsets.all(20),
                         child: Column(
-                          crossAxisAlignment:
-                              CrossAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
                               product.name,
@@ -93,41 +87,37 @@ class CustomerPage extends StatelessWidget {
                             const SizedBox(height: 6),
                             Text(
                               'Harga: Rp${product.price.toStringAsFixed(0)}',
-                              style:
-                                  const TextStyle(fontSize: 16),
+                              style: const TextStyle(fontSize: 16),
                             ),
 
                             const SizedBox(height: 20),
 
                             /// JUMLAH
                             Row(
-                              mainAxisAlignment:
-                                  MainAxisAlignment.spaceBetween,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 const Text('Jumlah'),
                                 Row(
                                   children: [
                                     IconButton(
                                       icon: const Icon(Icons.remove),
-                                      onPressed: cashierController
-                                          .decreaseQuantity,
+                                      onPressed:
+                                          cashierController.decreaseQuantity,
                                     ),
                                     Obx(
                                       () => Text(
-                                        cashierController
-                                            .quantity.value
+                                        cashierController.quantity.value
                                             .toString(),
                                         style: const TextStyle(
                                           fontSize: 16,
-                                          fontWeight:
-                                              FontWeight.bold,
+                                          fontWeight: FontWeight.bold,
                                         ),
                                       ),
                                     ),
                                     IconButton(
                                       icon: const Icon(Icons.add),
-                                      onPressed: cashierController
-                                          .increaseQuantity,
+                                      onPressed:
+                                          cashierController.increaseQuantity,
                                     ),
                                   ],
                                 ),
@@ -142,21 +132,18 @@ class CustomerPage extends StatelessWidget {
                               padding: const EdgeInsets.all(16),
                               decoration: BoxDecoration(
                                 color: Colors.green.shade50,
-                                borderRadius:
-                                    BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(12),
                               ),
                               child: Obx(
                                 () => Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     const Text('Total Bayar'),
                                     Text(
                                       'Rp${cashierController.totalPrice.value.toStringAsFixed(0)}',
                                       style: const TextStyle(
                                         fontSize: 24,
-                                        fontWeight:
-                                            FontWeight.bold,
+                                        fontWeight: FontWeight.bold,
                                         color: Colors.green,
                                       ),
                                     ),
@@ -172,14 +159,28 @@ class CustomerPage extends StatelessWidget {
                               width: double.infinity,
                               height: 48,
                               child: ElevatedButton.icon(
-                                icon:
-                                    const Icon(Icons.payment),
-                                label:
-                                    const Text('Bayar Sekarang'),
-                                onPressed: () {
-                                  cashierController.reset();
-                                  Get.offAllNamed(
-                                      AppRoutes.password);
+                                icon: const Icon(Icons.payment),
+                                label: const Text('Bayar Sekarang'),
+                                onPressed: () async {
+                                  final result = await Get.to(
+                                    () => PaymentPage(),
+                                  );
+                                  if (result != null) {
+                                    // Handle payment result
+                                    if (result == 'settlement') {
+                                      Get.snackbar(
+                                        'Success',
+                                        'Payment completed!',
+                                      );
+                                      cashierController
+                                          .reset(); // Reset after success
+                                    } else {
+                                      Get.snackbar(
+                                        'Failed',
+                                        'Payment failed: $result',
+                                      );
+                                    }
+                                  }
                                 },
                               ),
                             ),
@@ -199,11 +200,11 @@ class CustomerPage extends StatelessWidget {
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: 1,
         items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(
-              icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(
-              icon: Icon(Icons.shopping_cart),
-              label: 'Customer'),
+            icon: Icon(Icons.shopping_cart),
+            label: 'Customer',
+          ),
         ],
         onTap: (index) {
           if (index == 0) {
