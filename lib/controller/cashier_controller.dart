@@ -8,17 +8,33 @@ class CashierController extends GetxController {
 
   void selectProduct(Product product) {
     selectedProduct.value = product;
+    quantity.value = 1;
     calculateTotal();
   }
 
   void setQuantity(int qty) {
+    if (qty < 1) return;
     quantity.value = qty;
     calculateTotal();
   }
 
+  // ➕ TAMBAHAN INI
+  void increaseQuantity() {
+    quantity.value++;
+    calculateTotal();
+  }
+
+  void decreaseQuantity() {
+    if (quantity.value > 1) {
+      quantity.value--;
+      calculateTotal();
+    }
+  }
+
   void calculateTotal() {
     if (selectedProduct.value != null) {
-      totalPrice.value = selectedProduct.value!.price * quantity.value;
+      totalPrice.value =
+          selectedProduct.value!.price * quantity.value;
     }
   }
 

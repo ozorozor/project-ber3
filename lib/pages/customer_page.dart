@@ -12,66 +12,202 @@ class CustomerPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Customer Page')),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            Obx(() => DropdownButton<Product>(
-              hint: Text('Pilih Produk'),
-              value: cashierController.selectedProduct.value,
-              onChanged: (Product? product) {
-                if (product != null) {
-                  cashierController.selectProduct(product);
-                }
-              },
-              items: productController.products.map((Product product) {
-                return DropdownMenuItem<Product>(
-                  value: product,
-                  child: Text(product.name),
-                );
-              }).toList(),
-            )),
-            SizedBox(height: 20),
-            Obx(() => cashierController.selectedProduct.value != null
-                ? Column(
-                    children: [
-                      Text('Harga: Rp${cashierController.selectedProduct.value!.price.toStringAsFixed(0)}'),
-                      SizedBox(height: 10),
-                      TextField(
-                        decoration: InputDecoration(labelText: 'Jumlah'),
-                        keyboardType: TextInputType.number,
-                        onChanged: (value) {
-                          final qty = int.tryParse(value) ?? 1;
-                          cashierController.setQuantity(qty);
-                        },
-                      ),
-                      SizedBox(height: 20),
-                      Obx(() => Text('Total Harga: Rp${cashierController.totalPrice.value.toStringAsFixed(0)}')),
-                      SizedBox(height: 20),
-                      ElevatedButton(
-                        onPressed: () {
-                          // Bayar dan kembali ke home
-                          cashierController.reset();
-                          Get.offAllNamed(AppRoutes.password); // Kembali ke password dulu
-                        },
-                        child: Text('Bayar'),
-                      ),
-                    ],
-                  )
-                : Container()),
-          ],
-        ),
+      backgroundColor: Colors.grey.shade100,
+      appBar: AppBar(
+        title: const Text('Customer'),
+        centerTitle: true,
       ),
-      bottomNavigationBar: BottomNavigationBar(
-        items: [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.shopping_cart), label: 'Customer'),
+
+      /// BODY
+      body: Column(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  /// PILIH PRODUK
+                  Card(
+                    elevation: 3,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Obx(
+                        () => DropdownButtonFormField<Product>(
+                          value:
+                              cashierController.selectedProduct.value,
+                          decoration: const InputDecoration(
+                            labelText: 'Pilih Produk',
+                            prefixIcon:
+                                Icon(Icons.shopping_bag_outlined),
+                            border: OutlineInputBorder(),
+                          ),
+                          items: productController.products
+                              .map(
+                                (p) => DropdownMenuItem(
+                                  value: p,
+                                  child: Text(p.name),
+                                ),
+                              )
+                              .toList(),
+                          onChanged: (p) {
+                            if (p != null) {
+                              cashierController.selectProduct(p);
+                            }
+                          },
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 20),
+
+                  /// DETAIL PRODUK
+                  Obx(() {
+                    final product =
+                        cashierController.selectedProduct.value;
+                    if (product == null) {
+                      return const SizedBox();
+                    }
+
+                    return Card(
+                      elevation: 3,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(20),
+                        child: Column(
+                          crossAxisAlignment:
+                              CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              product.name,
+                              style: const TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              'Harga: Rp${product.price.toStringAsFixed(0)}',
+                              style:
+                                  const TextStyle(fontSize: 16),
+                            ),
+
+                            const SizedBox(height: 20),
+
+                            /// JUMLAH
+                            Row(
+                              mainAxisAlignment:
+                                  MainAxisAlignment.spaceBetween,
+                              children: [
+                                const Text('Jumlah'),
+                                Row(
+                                  children: [
+                                    IconButton(
+                                      icon: const Icon(Icons.remove),
+                                      onPressed: cashierController
+                                          .decreaseQuantity,
+                                    ),
+                                    Obx(
+                                      () => Text(
+                                        cashierController
+                                            .quantity.value
+                                            .toString(),
+                                        style: const TextStyle(
+                                          fontSize: 16,
+                                          fontWeight:
+                                              FontWeight.bold,
+                                        ),
+                                      ),
+                                    ),
+                                    IconButton(
+                                      icon: const Icon(Icons.add),
+                                      onPressed: cashierController
+                                          .increaseQuantity,
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+
+                            const SizedBox(height: 20),
+
+                            /// TOTAL
+                            Container(
+                              width: double.infinity,
+                              padding: const EdgeInsets.all(16),
+                              decoration: BoxDecoration(
+                                color: Colors.green.shade50,
+                                borderRadius:
+                                    BorderRadius.circular(12),
+                              ),
+                              child: Obx(
+                                () => Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.start,
+                                  children: [
+                                    const Text('Total Bayar'),
+                                    Text(
+                                      'Rp${cashierController.totalPrice.value.toStringAsFixed(0)}',
+                                      style: const TextStyle(
+                                        fontSize: 24,
+                                        fontWeight:
+                                            FontWeight.bold,
+                                        color: Colors.green,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+
+                            const SizedBox(height: 20),
+
+                            /// BAYAR
+                            SizedBox(
+                              width: double.infinity,
+                              height: 48,
+                              child: ElevatedButton.icon(
+                                icon:
+                                    const Icon(Icons.payment),
+                                label:
+                                    const Text('Bayar Sekarang'),
+                                onPressed: () {
+                                  cashierController.reset();
+                                  Get.offAllNamed(
+                                      AppRoutes.password);
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  }),
+                ],
+              ),
+            ),
+          ),
         ],
+      ),
+
+      /// BOTTOM NAV
+      bottomNavigationBar: BottomNavigationBar(
         currentIndex: 1,
+        items: const [
+          BottomNavigationBarItem(
+              icon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.shopping_cart),
+              label: 'Customer'),
+        ],
         onTap: (index) {
           if (index == 0) {
-            Get.toNamed(AppRoutes.password); // Ke password dulu
+            Get.offAllNamed(AppRoutes.password);
           }
         },
       ),
