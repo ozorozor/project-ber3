@@ -13,11 +13,11 @@ class _PasswordPageState extends State<PasswordPage> {
 
   void _checkPassword() {
     if (_passwordController.text == correctPassword) {
-      Get.offAllNamed(AppRoutes.home);
+      Get.offAllNamed(AppRoutes.paymenttest);
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Password salah')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Password salah')));
     }
   }
 
@@ -36,10 +36,7 @@ class _PasswordPageState extends State<PasswordPage> {
               decoration: InputDecoration(labelText: 'Password'),
             ),
             SizedBox(height: 20),
-            ElevatedButton(
-              onPressed: _checkPassword,
-              child: Text('Masuk'),
-            ),
+            ElevatedButton(onPressed: _checkPassword, child: Text('Masuk')),
           ],
         ),
       ),

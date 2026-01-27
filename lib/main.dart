@@ -29,7 +29,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      initialRoute: AppRoutes.password,
+      initialRoute: AppRoutes.paymenttest,
       getPages: AppPages.pages,
     );
   }

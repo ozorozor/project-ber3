@@ -1,3 +1,5 @@
+import 'package:flutter_application_1/pages/payment_pageTEST.dart';
+import 'package:flutter_application_1/pages/result_pageTEST.dart';
 import 'package:get/get.dart';
 import '../bindings/app_bindings.dart';
 import '../pages/home_page.dart';
@@ -17,9 +19,8 @@ class AppPages {
       page: () => CustomerPage(),
       binding: AppBindings(),
     ),
-    GetPage(
-      name: AppRoutes.password,
-      page: () => PasswordPage(),
-    ),
+    GetPage(name: AppRoutes.password, page: () => PasswordPage()),
+    GetPage(name: AppRoutes.paymenttest, page: () => PaymentPage(redirectUrl: '',)),
+    GetPage(name: AppRoutes.resulttest, page: () => PaymentResultPage()),
   ];
 }
